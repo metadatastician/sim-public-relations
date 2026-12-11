@@ -2,36 +2,36 @@
 SPDX-License-Identifier: CC-BY-SA-4.0
 Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 -->
+# Contributing to PR Practice Lab
+
+## Development setup
+
+```bash
 # Clone the repository
 git clone https://github.com/metadatastician/sim-public-relations.git
 cd sim-public-relations
 
-# Using Guix (recommended for reproducibility)
-guix shell -D -f guix.scm
+# Install the pinned toolchain (Zig 0.16.0, just 1.56.0; see mise.toml)
+mise install
 
-# Or using toolbox/distrobox
-toolbox create sim-public-relations-dev
-toolbox enter sim-public-relations-dev
-# Install dependencies manually
-
-# Verify setup
-just check   # or: cargo check / mix compile / etc.
-just test    # Run test suite
+# Verify setup (mise exec puts the pinned tools on PATH)
+mise exec -- just build   # zig build
+mise exec -- just test    # Zig tests, scenario validation and boundary canaries
 ```
+
+Without mise, put Zig 0.16.0 and just 1.56.0 on `PATH` yourself and run
+`just build` and `just test` directly.
 
 ### Repository Structure
 ```
 sim-public-relations/
 ├── src/                 # Source code (Perimeter 1-2)
-├── lib/                 # Library code (Perimeter 1-2)
-├── extensions/          # Extensions (Perimeter 2)
-├── plugins/             # Plugins (Perimeter 2)
-├── tools/               # Tooling (Perimeter 2)
+├── scenarios/           # Scenario data
+├── tools/               # Scenario validation and boundary checks
 ├── docs/                # Documentation (Perimeter 3)
 │   ├── architecture/    # ADRs, specs (Perimeter 2)
 │   └── proposals/       # RFCs (Perimeter 3)
 ├── examples/            # Examples (Perimeter 3)
-├── spec/                # Spec tests (Perimeter 3)
 ├── tests/               # Test suite (Perimeter 2-3)
 ├── .machine_readable/   # ALL machine-readable content (Perimeter 1)
 │   ├── *.a2ml           # State files (STATE, META, ECOSYSTEM, etc.)
@@ -39,17 +39,17 @@ sim-public-relations/
 │   └── contractiles/    # Policy contracts (k9, dust, lust, must, trust)
 ├── .well-known/         # Protocol files (Perimeter 1-3)
 ├── .github/             # GitHub config (Perimeter 1)
-│   ├── ISSUE_TEMPLATE/
+│   ├── CONTRIBUTING.md  # This file
+│   ├── CODE_OF_CONDUCT.md
+│   ├── SECURITY.md
 │   └── workflows/
 ├── CHANGELOG.md
-├── CODE_OF_CONDUCT.md
-├── CONTRIBUTING.md      # This file
-├── GOVERNANCE.md
+├── GOVERNANCE.adoc
 ├── LICENSE
-├── MAINTAINERS.md
+├── MAINTAINERS
 ├── README.adoc
-├── SECURITY.md
-├── guix.scm             # Guix package — primary (Perimeter 1)
+├── build.zig            # Zig build
+├── mise.toml            # Pinned Zig and just
 └── Justfile             # Task runner (Perimeter 1)
 ```
 
@@ -66,7 +66,7 @@ sim-public-relations/
 
 **When reporting**:
 
-Use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md) and include:
+Include the following in your bug report:
 
 - Clear, descriptive title
 - Environment details (OS, versions, toolchain)
@@ -83,7 +83,7 @@ Use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md) and include:
 
 **When suggesting**:
 
-Use the [feature request template](.github/ISSUE_TEMPLATE/feature_request.md) and include:
+Include the following in your feature request:
 
 - Problem statement (what pain point does this solve?)
 - Proposed solution
@@ -122,6 +122,7 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/):
 [optional body]
 
 [optional footer]
+```
 
 ## Signed commits
 
