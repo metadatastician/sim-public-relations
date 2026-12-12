@@ -5,6 +5,12 @@
 PR Practice Lab currently has a native deterministic replay and assessment
 slice, but not yet an interactive learner application.
 
+You need Zig 0.16.0 (pinned in `mise.toml` and `.tool-versions`) and bash.
+With https://mise.jdx.dev[mise], run `mise install` in the repository root and
+run the commands below inside `mise exec -- bash` (unless mise is activated in
+your shell); otherwise install Zig 0.16.0 from https://ziglang.org/download/
+and put it on `PATH`.
+
 Validate the first scenario and prove the boundary test can fail:
 
 [source,bash]

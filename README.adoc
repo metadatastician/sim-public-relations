@@ -119,6 +119,12 @@ learner interface. The authority pack and all scored interpretations remain
 `PROVISIONAL/UNREVIEWED` pending practitioner,
 educator, accessibility and early-career validation.
 
+The checks need Zig 0.16.0 (pinned in `mise.toml` and `.tool-versions`) and
+bash. With https://mise.jdx.dev[mise], run `mise install` in the repository root
+and then run the checks below inside `mise exec -- bash` (unless mise is
+activated in your shell); otherwise install Zig 0.16.0 from
+https://ziglang.org/download/ and put it on `PATH`.
+
 Run the executable repository checks with:
 
 [source,sh]
